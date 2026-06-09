@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍔 SUCURSALES 🍔</title>
+    
+    <link rel="stylesheet" href="../css/estilos.css">
+    
+</head>
+<body>
+       
+   <header class="navbar">
+
+    <div class="logo">
+        <img src="../img/logo.jpg" alt="" width="30%" height="30%">
+    </div>
+
+    <ul class="menu">
+
+        <li><a href="../index.html">Inicio</a></li>
+
+        <li><a href="../pag/promociones.html">Promociones</a></li>
+
+        <li><a href="../pag/menu.html">Menú</a></li>
+
+        <li><a href="#">Sucursales</a></li>
+
+        <li><a href="../pag/contacto.html">Contacto</a></li>
+
+    </ul>
+
+    <div class="right-section">
+
+        <div class="search-box">
+            <input type="text" placeholder="Buscar hamburguesas...">
+            <button>🔍</button>
+        </div>
+
+        <div class="menu-btn">
+            ☰
+        </div>
+
+    </div>
+
+</header>
+
+<section class="hero">
+
+    <section class="sucursales">
+
+    <h2>Nuestras Sucursales</h2>
+
+    <form class="form-sucursal">
+
+        <label>Nombre Completo</label>
+        <input type="text" placeholder="Ingrese su nombre">
+
+        <label>Ciudad</label>
+        <select id="ciudad" onchange="mostrarSucursales()">
+            <option value="">Seleccione una ciudad</option>
+            <option value="cochabamba">Cochabamba</option>
+            <option value="lapaz">La Paz</option>
+            <option value="santacruz">Santa Cruz</option>
+        </select>
+
+        <label>Sucursales</label>
+        <select id="sucursal">
+            <option>Seleccione la sucursal más cercana</option>
+        </select>
+
+
+        <button type="submit">PIDA YA SU RICA HAMBURGUESA</button>
+
+    </form>
+
+</section>
+<script src="../js/formulario.js"></script>
+
+</section>
+
+
+    <script src="../js/barra.js"></script>
+
+         <footer>
+            <h5>Diseñado por: DANIELA ANDREA LIMACHI MARCOS Y JHENY SUME APAZA - UMSA, 2026</h5>
+        </footer>
+
+</body>
+</html>

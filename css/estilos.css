@@ -1,0 +1,684 @@
+ .carrusel {
+    width: 700px;
+    height: 400px;
+    overflow: hidden;
+    position: relative;
+    align-items: center;
+  }
+
+  .slide {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+  }
+
+  .activo {
+    display: block;
+  }
+  
+
+  :root{
+    --rojo:#D62300;
+    --naranja:#FF8732;
+    --marron:#502314;
+    --crema:#F8F1E7;
+    --blanco:#ffffff;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:var(--crema);
+}
+
+.navbar{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:90px;
+
+    background:rgba(255,255,255,.95);
+
+    backdrop-filter:blur(10px);
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:0 5%;
+
+    z-index:1000;
+
+    transition:.4s;
+}
+
+.navbar.scrolled{
+    height:75px;
+    box-shadow:0 5px 20px rgba(0,0,0,.12);
+}
+
+.logo{
+    font-size:30px;
+    font-weight:800;
+    color:var(--marron);
+    cursor:pointer;
+}
+
+.menu{
+    display:flex;
+    list-style:none;
+    gap:35px;
+}
+
+.menu a{
+    text-decoration:none;
+    color:var(--marron);
+    font-weight:600;
+    position:relative;
+    transition:.3s;
+    font-family: "Cooper Black";
+    src: url("../fonts/COOPBL.TTF") format("truetype");
+    font-size: 20px;
+}
+
+.menu a::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-8px;
+    width:0;
+    height:3px;
+    background:var(--rojo);
+    transition:.3s;
+    border-radius:10px;
+}
+
+.menu a:hover::after{
+    width:100%;
+}
+
+.menu a:hover{
+    color:var(--rojo);
+}
+
+.right-section{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.search-box{
+    display:flex;
+    align-items:center;
+    background:#ffffff;
+    border-radius:50px;
+    overflow:hidden;
+    border:2px solid #e01515;
+}
+
+.search-box input{
+    border:none;
+    outline:none;
+    padding:12px 15px;
+    width:220px;
+    font-size:14px;
+}
+
+.search-box button{
+    border:none;
+    background:var(--rojo);
+    color:white;
+    padding:12px 18px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.search-box button:hover{
+    background:var(--naranja);
+}
+
+.order-btn{
+    text-decoration:none;
+    background:var(--rojo);
+    color:white;
+
+    padding:12px 22px;
+
+    border-radius:50px;
+
+    font-weight:600;
+
+    transition:.3s;
+}
+
+.order-btn:hover{
+    transform:translateY(-3px);
+    background:var(--naranja);
+}
+
+.menu-btn{
+    display:none;
+    font-size:32px;
+    color:var(--marron);
+    cursor:pointer;
+}
+
+.hero{
+    min-height:100vh;
+
+    background:
+    linear-gradient(
+        rgba(0,0,0,.4),
+        rgba(0,0,0,.4)
+    ),
+    url("https://www.artefact.com//wp-content/uploads/2025/11/burger-king-client-case.png");
+
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+
+    color:white;
+
+    padding:20px;
+}
+
+.hero-content h1{
+    font-size:4rem;
+    margin-bottom:20px;
+}
+
+.hero-content p{
+    font-size:1.2rem;
+    margin-bottom:30px;
+}
+
+.hero-btn{
+    text-decoration:none;
+    background:var(--rojo);
+    color:white;
+    padding:15px 35px;
+    border-radius:50px;
+    font-weight:700;
+    transition:.3s;
+}
+
+.hero-btn:hover{
+    background:var(--naranja);
+}
+
+@media(max-width:1100px){
+
+    .search-box input{
+        width:150px;
+    }
+
+    .menu{
+        gap:20px;
+    }
+
+}
+
+@media(max-width:900px){
+
+    .menu-btn{
+        display:block;
+    }
+
+    .search-box,
+    .order-btn{
+        display:none;
+    }
+
+    .menu{
+
+        position:absolute;
+
+        top:90px;
+        left:0;
+
+        width:100%;
+
+        background:white;
+
+        flex-direction:column;
+
+        align-items:center;
+
+        gap:25px;
+
+        padding:30px 0;
+
+        box-shadow:0 5px 15px rgba(0,0,0,.1);
+
+        display:none;
+    }
+
+    .menu.active{
+        display:flex;
+    }
+
+    .hero-content h1{
+        font-size:2.5rem;
+    }
+
+}
+
+@media(max-width:600px){
+
+    .logo{
+        font-size:22px;
+    }
+
+    .hero-content h1{
+        font-size:2rem;
+    }
+
+    .hero-content p{
+        font-size:1rem;
+    }
+
+}
+
+.subtitulo {
+  font-family: "Cooper Black";
+  src: url("../fonts/COOPBL.TTF") format("truetype");
+  font-size: 60px;
+    color: #ffffff;
+
+}
+
+.menu h2{
+    text-align: center;
+    font-size: 2.8rem;
+    color: #502314;
+    margin-bottom: 25px;
+}
+
+table{
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,.15);
+}
+
+th{
+    background: #D62300;
+    color: white;
+    padding: 18px;
+    font-size: 18px;
+    font-family: "Cooper Black";
+    src: url("../fonts/COOPBL.TTF") format("truetype");
+}
+
+td{
+    padding: 15px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+}
+
+tr:hover{
+    background: #f8f8f8;
+}
+
+td img{
+    width: 140px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.descripcion{
+    text-align: left;
+    color: #666;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.descripcion strong{
+    color: #502314;
+    font-size: 18px;
+    font-family: "Cooper Black";
+    src: url("../fonts/COOPBL.TTF") format("truetype");
+}
+
+.precio{
+    font-size: 22px;
+    font-weight: bold;
+    color: #D62300;
+}
+
+@media (max-width: 768px){
+
+    table{
+        font-size: 14px;
+    }
+
+    td img{
+        width: 90px;
+        height: 70px;
+    }
+
+    .descripcion strong{
+        font-size: 16px;
+    }
+
+    .precio{
+        font-size: 18px;
+    }
+}
+.comida {
+    height: 80px;
+    width: 80px;
+}
+
+    .EnlaceImagenes{
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin: 40px 0;
+}
+
+.EnlaceImagenes-Item{
+    width: 150px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.EnlaceImagenes-item img{
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 20px;
+    background: #6b240c;
+    padding: 10px;
+    transition: 0.3s ease;
+}
+
+.EnlaceImagenes-item h3{
+    margin-top: 10px;
+    font-size: 18px;
+    color: #ffffff;
+    font-weight: bold;
+    font-family: "Cooper Black";
+    src: url("../fonts/COOPBL.TTF") format("truetype");
+    font-size: 20px;
+    color: #ffffff;
+}
+
+.EnlaceImagenes-item:hover{
+    transform: translateY(-8px);
+}
+
+.EnlaceImagenes-item:hover img{
+    transform: scale(1.1);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+.sucursales{
+    width: 50%;
+    max-width: 500px;
+    margin: 50px auto;
+    padding: 20px;
+    background: #ffa200;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,.15);
+}
+
+.sucursales h2{
+    text-align: center;
+    color: #502314;
+    margin-bottom: 25px;
+    font-family: "Cooper Black";
+    src: url("../fonts/COOPBL.TTF") format("truetype");
+    font-size: 50px;
+}
+
+.form-sucursal{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-sucursal label{
+    color: #502314;
+    font-weight: bold;
+    font-family: "Cooper Black";
+    src: url("../fonts/COOPBL.TTF") format("truetype");
+}
+
+.form-sucursal input,
+.form-sucursal select,
+.form-sucursal textarea{
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    font-size: 16px;
+    font-family: "Cooper Black";
+    src: url("../fonts/COOPBL.TTF") format("truetype");
+    
+}
+
+.form-sucursal textarea{
+    height: 120px;
+    resize: none;
+    font-family: "Cooper Black";
+    src: url("../fonts/COOPBL.TTF") format("truetype");
+}
+
+.form-sucursal button{
+    background: #D62300;
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: bold;
+    font-family: "Cooper Black";
+    src: url("../fonts/COOPBL.TTF") format("truetype");
+}
+
+.form-sucursal button:hover{
+    background: #b51d00;
+}
+
+.contacto{
+    width: 90%;
+    max-width: 700px;
+    margin: 50px auto;
+    padding: 30px;
+    background: #ff6017;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,.15);
+}
+
+.contacto h2{
+    text-align: center;
+    color: #502314;
+    margin-bottom: 10px;
+    font-family: "Cooper Black";
+    src: url("../fonts/COOPBL.TTF") format("truetype");
+    font-size: 40px;
+    
+}
+
+.contacto p{
+    text-align: center;
+    color: #000000;
+    margin-bottom: 25px;
+    font-family: "Cooper Black";
+    src: url("../fonts/COOPBL.TTF") format("truetype");
+}
+
+#formContacto{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#formContacto input,
+#formContacto select,
+#formContacto textarea{
+    padding: 12px;
+    border: 2px solid #000000;
+    border-radius: 10px;
+    font-size: 16px;
+    font-family: "Cooper Black";
+    src: url("../fonts/COOPBL.TTF") format("truetype");
+}
+
+#formContacto button{
+    background: #D62300;
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    font-family: "Cooper Black";
+    src: url("../fonts/COOPBL.TTF") format("truetype");
+}
+
+#formContacto button:hover{
+    background: #b51d00;
+}
+
+#respuesta{
+    margin-top: 20px;
+    text-align: center;
+    font-weight: bold;
+}
+.font {
+    font-family: "Cooper Black";
+    src: url("../fonts/COOPBL.TTF") format("truetype");
+    color: #000000;
+}
+
+.redes-sociales{
+    text-align: center;
+    margin-top: 40px;
+}
+
+.redes-sociales h3{
+    margin-bottom: 20px;
+    color: #ff7300;
+    font-family: "Cooper Black";
+    src: url("../fonts/COOPBL.TTF") format("truetype");
+    font-size: 60px;
+}
+
+.redes-sociales a{
+    text-decoration: none;
+}
+
+.redes-sociales img{
+    width: 100px;
+    height: 100px;
+    margin: 10px;
+    transition: 0.3s;
+    border-radius: 40%;
+}
+
+.redes-sociales img:hover{
+    transform: scale(1.2);
+}
+
+@media (max-width:768px){
+
+    .carrusel{
+        width:100%;
+        height:250px;
+    }
+
+    .sucursales,
+    .contacto{
+        width:95%;
+        padding:15px;
+    }
+
+    .subtitulo{
+        font-size:35px;
+    }
+
+    .sucursales h2,
+    .contacto h2{
+        font-size:30px;
+    }
+
+    .redes-sociales h3{
+        font-size:30px;
+    }
+
+    .redes-sociales img{
+        width:60px;
+        height:60px;
+    }
+
+    td img{
+        width:70px;
+        height:50px;
+    }
+
+    .descripcion{
+        font-size:13px;
+    }
+
+    .precio{
+        font-size:16px;
+    }
+}
+
+@media (max-width:480px){
+
+    .carrusel{
+        height:180px;
+    }
+
+    .hero-content h1{
+        font-size:1.8rem;
+    }
+
+    .hero-content p{
+        font-size:0.9rem;
+    }
+
+    .subtitulo{
+        font-size:28px;
+    }
+
+    .redes-sociales h3{
+        font-size:25px;
+    }
+}
+
+footer{
+    background: #ffffff;
+    color: rgb(0, 0, 0);
+    text-align: center;
+    padding: 3px;
+    font-size: 14px;
+    font-family: "Cooper Black";
+    src: url("../fonts/COOPBL.TTF") format("truetype");
+   
+}
